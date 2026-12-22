@@ -25,3 +25,8 @@ def test_create_post(api_client, base_url):
 def test_get_todo_not_found(api_client, base_url):
     resp = api_client.get(f"{base_url}/todos/999999", timeout=10)
     assert resp.status_code == 404
+
+def test_get_todo_4(api_client, base_url, timeout):
+    resp = api_client.get(f"{base_url}/todos/4", timeout=timeout)
+    assert resp.status_code == 200
+    assert resp.json()["id"] == 4
