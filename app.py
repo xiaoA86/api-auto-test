@@ -1,9 +1,16 @@
 from pathlib import Path
 import requests
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 
 app = FastAPI()
 KEY_PATH = Path(__file__).parent / "key.txt"
+HTML_PATH = Path(__file__).parent / "index.html"
+
+
+@app.get("/")
+def home():
+    return FileResponse(HTML_PATH)
 
 
 @app.get("/hello")
